@@ -1,0 +1,9 @@
+-- A16: depositpaid = TRUE but no captured payment (part-payment is a valid deposit, so this only flags bookings with zero captured money).
+SELECT b.id, b.status, b.totalprice, (SELECT string_agg(p.status, ',') FROM payments p WHERE p.booking_id=b.id) AS payment_statuses
+FROM bookings b WHERE b.depositpaid AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.booking_id=b.id AND p.status='captured') ORDER BY b.id;
+
+id |  status   | totalprice | payment_statuses 
+----+-----------+------------+------------------
+  7 | confirmed |      12000 | 
+ 11 | confirmed |       4000 | failed
+(2 rows)

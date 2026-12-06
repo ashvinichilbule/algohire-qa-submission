@@ -1,0 +1,7 @@
+-- A4: Bookings that point to a guest that does not exist.
+SELECT b.id, b.guest_id, b.totalprice FROM bookings b LEFT JOIN guests g ON g.id=b.guest_id WHERE g.id IS NULL;
+
+id | guest_id | totalprice 
+----+----------+------------
+  7 |       42 |      12000
+(1 row)

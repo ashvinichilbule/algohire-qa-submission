@@ -1,0 +1,20 @@
+-- R4: Booked nights per room in March 2026, clipped to the month. COUNT counts every booked night sold (double-booked nights twice); COUNT DISTINCT shows nights actually occupied.
+SELECT r.id, r.room_number, COUNT(n.night) AS nights_sold, COUNT(DISTINCT n.night) AS distinct_nights
+FROM rooms r
+LEFT JOIN LATERAL (
+  SELECT b.id, d::date AS night FROM bookings b
+  CROSS JOIN LATERAL generate_series(GREATEST(b.checkin, DATE '2026-03-01')::timestamp,
+       (LEAST(b.checkout, DATE '2026-04-01') - 1)::timestamp, INTERVAL '1 day') d
+  WHERE b.room_id = r.id AND LOWER(b.status) = 'confirmed') n ON TRUE
+GROUP BY r.id, r.room_number ORDER BY r.id;
+
+id | room_number | nights_sold | distinct_nights 
+----+-------------+-------------+-----------------
+  1 | 101         |           7 |               5
+  2 | 102         |           3 |               3
+  3 | 103         |           0 |               0
+  4 | 201         |           3 |               3
+  5 | 202         |           0 |               0
+  6 | 101         |           1 |               1
+  7 | 203         |           0 |               0
+(7 rows)

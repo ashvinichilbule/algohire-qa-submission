@@ -1,0 +1,309 @@
+newman
+
+Algohire QA - Restful-booker
+
+□ 1 Chained flow
+└ 01 Create token
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 774B, 1753ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  token returned
+
+└ 02 Create booking
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 948B, 497ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  returns id and echoes data
+
+└ 03 Read booking
+  GET https://restful-booker.herokuapp.com/booking/3026 [200 OK, 919B, 301ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  stored data matches what was sent
+
+└ 04 Full update (PUT, cookie token)
+  PUT https://restful-booker.herokuapp.com/booking/3026 [200 OK, 916B, 400ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  every changed field saved
+
+└ 05 Partial update (PATCH, cookie token)
+  PATCH https://restful-booker.herokuapp.com/booking/3026 [200 OK, 914B, 259ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  only the patched field changes
+
+└ 06 Read after updates
+  GET https://restful-booker.herokuapp.com/booking/3026 [200 OK, 918B, 212ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  changes persisted
+
+└ 07 Delete (cookie token)
+  DELETE https://restful-booker.herokuapp.com/booking/3026 [201 Created, 747B, 319ms]
+  √  status is 201
+  √  responds within 3000 ms
+  √  body is Created
+
+└ 08 Confirm it is gone
+  GET https://restful-booker.herokuapp.com/booking/3026 [404 Not Found, 751B, 304ms]
+  √  status is 404
+  √  responds within 3000 ms
+  √  body is Not Found
+
+□ 2 Behaviour, auth and permissions
+└ 09 Health check
+  GET https://restful-booker.herokuapp.com/ping [201 Created, 747B, 428ms]
+  √  status is 201
+  √  responds within 3000 ms
+
+└ 10 Filter by name
+  GET https://restful-booker.herokuapp.com/booking?firstname=Qatest&lastname=Candidate [200 OK, 897B, 319ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  returns an array
+
+└ 11 Create booking for auth tests
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 950B, 310ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  save id
+
+└ 12 PUT without credentials
+  PUT https://restful-booker.herokuapp.com/booking/3061 [403 Forbidden, 751B, 446ms]
+  √  status is 403
+  √  responds within 3000 ms
+
+└ 13 PATCH with wrong token
+  PATCH https://restful-booker.herokuapp.com/booking/3061 [403 Forbidden, 763B, 354ms]
+  √  status is 403
+  √  responds within 3000 ms
+
+└ 14 DELETE with token sent as Bearer
+  DELETE https://restful-booker.herokuapp.com/booking/3061 [403 Forbidden, 763B, 338ms]
+  √  status is 403
+  √  responds within 3000 ms
+
+└ 15 Booking unchanged after rejected calls
+  GET https://restful-booker.herokuapp.com/booking/3061 [200 OK, 933B, 343ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  name was not changed
+
+└ 16 PATCH with Basic auth
+  ┌
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+  PATCH https://restful-booker.herokuapp.com/booking/3061 [200 OK, 929B, 343ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+
+└ 17 DELETE with Basic auth (cleanup)
+  ┌
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+  DELETE https://restful-booker.herokuapp.com/booking/3061 [201 Created, 751B, 365ms]
+  √  status is 201
+  √  responds within 3000 ms
+
+└ 18 Create is open: POST /booking with no auth
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 946B, 308ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+
+└ 19 Read non-existent booking
+  GET https://restful-booker.herokuapp.com/booking/999999999 [404 Not Found, 751B, 324ms]
+  √  status is 404
+  √  responds within 3000 ms
+
+└ 20 Long and special characters
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 985B, 342ms]
+  √  status is 200
+  √  responds within 3000 ms
+  √  Content-Type is JSON
+  √  text returned unchanged
+
+□ 3 Defect checks
+└ D01 Checkout before checkin
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 948B, 427ms]
+  1. [DEFECT CHECK] invalid request is rejected with 4xx
+
+└ D02a Book a room-night (first)
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 948B, 406ms]
+  √  status is 200
+
+└ D02b Same dates again (API has no room field)
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 944B, 312ms]
+  √  [OBSERVATION] second overlapping booking accepted; API has no room id
+
+└ D03 Negative price
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 945B, 435ms]
+  2. [DEFECT CHECK] invalid request is rejected with 4xx
+
+└ D04 Wrong types
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 949B, 240ms]
+  3. [DEFECT CHECK] invalid request is rejected with 4xx
+
+└ D05 Unparseable dates
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 948B, 393ms]
+  4. [DEFECT CHECK] invalid request is rejected with 4xx
+
+└ D06 Impossible date 30 Feb
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 944B, 320ms]
+  5. [DEFECT CHECK] invalid request is rejected with 4xx
+
+└ D07 Required fields missing
+  POST https://restful-booker.herokuapp.com/booking [500 Internal Server Error, 773B, 232ms]
+  6. [DEFECT CHECK] missing fields give 400, not 500
+
+└ D08 Bad credentials
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 767B, 235ms]
+  7. [DEFECT CHECK] bad password gives 401
+
+└ D09a Setup for partial date patch
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 952B, 309ms]
+  √  status is 200
+  √  save id
+
+└ D09b PATCH only checkin
+  ┌
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+  PATCH https://restful-booker.herokuapp.com/booking/3145 [200 OK, 923B, 443ms]
+  8. [DEFECT CHECK] checkout is preserved
+
+└ D10a Setup booking on a known checkin date
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 960B, 230ms]
+  √  status is 200
+  √  save id
+
+└ D10b Filter checkin equal to that date
+  GET https://restful-booker.herokuapp.com/booking?firstname=Filtertest&checkin=2031-06-15 [200 OK, 751B, 238ms]
+  9. [DEFECT CHECK] docs say >= so the booking is included
+
+└ D11 Filter checkout later than a date
+  GET https://restful-booker.herokuapp.com/booking?firstname=Filtertest&checkout=2031-06-01 [200 OK, 751B, 221ms]
+ 10. [DEFECT CHECK] docs say checkout >= date
+
+└ D12 XML depositpaid false
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 1.15kB, 228ms]
+ 11. [DEFECT CHECK] false stays false
+
+└ D13 Unsupported Accept header
+  POST https://restful-booker.herokuapp.com/booking [418 I'm a teapot, 758B, 319ms]
+ 12. [DEFECT CHECK] 406, not 418
+
+□ 4 Website vs its API
+└ W01 Direct API booking without email or phone
+  POST https://automationintesting.online/ui-api/booking [201 Created, 946B, 1038ms]
+ 13. [DEFECT CHECK] rejected because the website form asks for email and phone
+
+└ W02 Direct API booking in the past
+  POST https://automationintesting.online/ui-api/booking [201 Created, 948B, 361ms]
+ 14. [DEFECT CHECK] past stay rejected
+
+┌─────────────────────────┬─────────────────────┬─────────────────────┐
+│                         │            executed │              failed │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              iterations │                   1 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│                requests │                  38 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│            test-scripts │                  38 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│      prerequest-scripts │                   4 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              assertions │                  84 │                  14 │
+├─────────────────────────┴─────────────────────┴─────────────────────┤
+│ total run duration: 17.8s                                           │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 4.95kB (approx)                                │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 385ms [min: 212ms, max: 1753ms, s.d.: 261ms] │
+└─────────────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                          [39m
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 01.  AssertionError  [DEFECT CHECK] invalid request is rejected with 4xx                                             
+                      expected 200 to be within 400..499                                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D01 Checkout before checkin"                                          
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 02.  AssertionError  [DEFECT CHECK] invalid request is rejected with 4xx                                             
+                      expected 200 to be within 400..499                                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D03 Negative price"                                                   
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 03.  AssertionError  [DEFECT CHECK] invalid request is rejected with 4xx                                             
+                      expected 200 to be within 400..499                                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D04 Wrong types"                                                      
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 04.  AssertionError  [DEFECT CHECK] invalid request is rejected with 4xx                                             
+                      expected 200 to be within 400..499                                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D05 Unparseable dates"                                                
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 05.  AssertionError  [DEFECT CHECK] invalid request is rejected with 4xx                                             
+                      expected 200 to be within 400..499                                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D06 Impossible date 30 Feb"                                           
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 06.  AssertionError  [DEFECT CHECK] missing fields give 400, not 500                                                 
+                      expected response to have status code 400 but got 500                                           
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D07 Required fields missing"                                          
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 07.  AssertionError  [DEFECT CHECK] bad password gives 401                                                           
+                      expected response to have status code 401 but got 200                                           
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D08 Bad credentials"                                                  
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 08.  AssertionError  [DEFECT CHECK] checkout is preserved                                                            
+                      expected '0NaN-aN-aN' to deeply equal '2027-05-12'                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D09b PATCH only checkin"                                              
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 09.  AssertionError  [DEFECT CHECK] docs say >= so the booking is included                                           
+                      expected [] to include 3153                                                                     
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D10b Filter checkin equal to that date"                               
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 10.  AssertionError  [DEFECT CHECK] docs say checkout >= date                                                        
+                      expected [] to include 3153                                                                     
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D11 Filter checkout later than a date"                                
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 11.  AssertionError  [DEFECT CHECK] false stays false                                                                
+                      expected '<?xml version=\'1.0\'?>\n<created-boo…' to include '<depositpaid>false</depositpaid>' 
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D12 XML depositpaid false"                                            
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 12.  AssertionError  [DEFECT CHECK] 406, not 418                                                                     
+                      expected response to have status code 406 but got 418                                           
+                      at assertion:0 in test-script                                                                   
+                      inside "3 Defect checks / D13 Unsupported Accept header"                                        
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 13.  AssertionError  [DEFECT CHECK] rejected because the website form asks for email and phone                       
+                      expected 201 to be within 400..499                                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "4 Website vs its API / W01 Direct API booking without email or phone"                   
+[90m     [39m[90m                [39m[90m                                                                                                 [39m
+ 14.  AssertionError  [DEFECT CHECK] past stay rejected                                                               
+                      expected 201 to be within 400..499                                                              
+                      at assertion:0 in test-script                                                                   
+                      inside "4 Website vs its API / W02 Direct API booking in the past"                              

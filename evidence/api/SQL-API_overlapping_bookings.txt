@@ -1,0 +1,16 @@
+Time: 2026-12-05T19:23:55.504Z  (307 ms)
+> POST https://restful-booker.herokuapp.com/booking
+> Content-Type: application/json
+> Accept: application/json
+> body: {"firstname":"Qatest","lastname":"Candidate","totalprice":450,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-14"}}
+< 200 OK
+< content-type: application/json; charset=utf-8
+< body: {"bookingid":1647,"booking":{"firstname":"Qatest","lastname":"Candidate","totalprice":450,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-14"}}}
+Time: 2026-12-05T19:23:55.810Z  (306 ms)
+> POST https://restful-booker.herokuapp.com/booking
+> Content-Type: application/json
+> Accept: application/json
+> body: {"firstname":"Qatest","lastname":"Candidate","totalprice":450,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-14"}}
+< 200 OK
+< content-type: application/json; charset=utf-8
+< body: {"bookingid":1651,"booking":{"firstname":"Qatest","lastname":"Candidate","totalprice":450,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-14"}}}

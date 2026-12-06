@@ -1,0 +1,14 @@
+-- R3: Rooms free on the nights of 12 and 13 March; half-open ranges [checkin, checkout) overlap when checkin < 14th and checkout > 12th. Rows with reversed/zero dates (A1) cover no night.
+SELECT r.id, r.room_number, r.room_type FROM rooms r
+WHERE NOT EXISTS (SELECT 1 FROM bookings b WHERE b.room_id = r.id AND LOWER(b.status) = 'confirmed'
+                  AND b.checkin < DATE '2026-03-14' AND b.checkout > DATE '2026-03-12')
+ORDER BY r.id;
+
+id | room_number | room_type 
+----+-------------+-----------
+  2 | 102         | Double
+  3 | 103         | Twin
+  4 | 201         | Family
+  5 | 202         | Suite
+  7 | 203         | Single
+(5 rows)

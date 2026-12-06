@@ -1,0 +1,21 @@
+{
+ "name": "restful-booker",
+ "values": [
+  {
+   "key": "baseUrl",
+   "value": "https://restful-booker.herokuapp.com"
+  },
+  {
+   "key": "siteUrl",
+   "value": "https://automationintesting.online"
+  },
+  {
+   "key": "username",
+   "value": ""
+  },
+  {
+   "key": "password",
+   "value": ""
+  }
+ ]
+}

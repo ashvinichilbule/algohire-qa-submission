@@ -1,0 +1,7 @@
+-- A11: Guests with no phone number (a problem only if phone is mandatory: confirm).
+SELECT id, firstname, phone FROM guests WHERE phone IS NULL OR TRIM(phone)='';
+
+id | firstname | phone 
+----+-----------+-------
+  3 | Arjun     | 
+(1 row)

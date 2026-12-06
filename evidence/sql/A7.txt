@@ -1,0 +1,9 @@
+-- A7: Stored total does not equal nights x room price (only rows where both are computable). Some difference could be a legitimate discount or fee: confirm with product owner.
+SELECT b.id, r.room_number, b.checkout-b.checkin AS nights, r.price_per_night, b.totalprice, (b.checkout-b.checkin)*r.price_per_night AS expected
+FROM bookings b JOIN rooms r ON r.id=b.room_id
+WHERE b.checkout > b.checkin AND r.price_per_night IS NOT NULL AND b.totalprice <> (b.checkout-b.checkin)*r.price_per_night ORDER BY b.id;
+
+id | room_number | nights | price_per_night | totalprice | expected 
+----+-------------+--------+-----------------+------------+----------
+  8 | 201         |      3 |            6500 |      21000 |    19500
+(1 row)

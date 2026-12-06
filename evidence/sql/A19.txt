@@ -1,0 +1,9 @@
+-- A19: Timestamps before the guest account was created.
+SELECT 'booking' AS kind, b.id, b.created_at, g.id AS guest_id, g.created_at AS guest_created FROM bookings b JOIN guests g ON g.id=b.guest_id WHERE b.created_at::date < g.created_at
+UNION ALL SELECT 'message', m.id, m.created_at, g.id, g.created_at FROM messages m JOIN guests g ON g.id=m.guest_id WHERE m.created_at::date < g.created_at;
+
+kind   | id |     created_at      | guest_id | guest_created 
+---------+----+---------------------+----------+---------------
+ booking |  9 | 2026-02-22 07:40:00 |        8 | 2026-02-25
+ message |  4 | 2026-02-22 07:45:00 |        8 | 2026-02-25
+(2 rows)

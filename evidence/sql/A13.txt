@@ -1,0 +1,7 @@
+-- A13: Same captured charge recorded more than once (guest charged twice).
+SELECT booking_id, amount, paid_at, COUNT(*), array_agg(id) AS payment_ids FROM payments WHERE kind='charge' AND status='captured' GROUP BY booking_id, amount, paid_at HAVING COUNT(*) > 1;
+
+booking_id | amount |       paid_at       | count | payment_ids 
+------------+--------+---------------------+-------+-------------
+          2 |   7500 | 2026-02-03 11:31:00 |     2 | {2,3}
+(1 row)

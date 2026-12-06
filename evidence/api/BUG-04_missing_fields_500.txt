@@ -1,0 +1,8 @@
+Time: 2026-12-05T19:23:53.556Z  (288 ms)
+> POST https://restful-booker.herokuapp.com/booking
+> Content-Type: application/json
+> Accept: application/json
+> body: {"firstname":"Qatest"}
+< 500 Internal Server Error
+< content-type: text/plain; charset=utf-8
+< body: Internal Server Error

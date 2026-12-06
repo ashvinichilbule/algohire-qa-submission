@@ -1,0 +1,7 @@
+-- A6: Stay dates earlier than the booking creation date (booked in the past).
+SELECT id, checkin, checkout, created_at FROM bookings WHERE checkin < created_at::date;
+
+id |  checkin   |  checkout  |     created_at      
+----+------------+------------+---------------------
+  5 | 2026-02-10 | 2026-02-13 | 2026-02-20 12:00:00
+(1 row)

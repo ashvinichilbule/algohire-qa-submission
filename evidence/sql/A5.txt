@@ -1,0 +1,7 @@
+-- A5: Status values outside the expected lower-case set.
+SELECT id, status FROM bookings WHERE status NOT IN ('confirmed','cancelled');
+
+id |  status   
+----+-----------
+  8 | Confirmed
+(1 row)

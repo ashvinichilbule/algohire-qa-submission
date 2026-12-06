@@ -1,0 +1,9 @@
+-- A2: Overlapping confirmed bookings for the same room (double booking).
+SELECT a.room_id, a.id AS booking_a, a.checkin, a.checkout, b.id AS booking_b, b.checkin, b.checkout
+FROM bookings a JOIN bookings b ON a.room_id = b.room_id AND a.id < b.id AND a.checkin < b.checkout AND b.checkin < a.checkout
+WHERE LOWER(a.status)='confirmed' AND LOWER(b.status)='confirmed' ORDER BY 1,2;
+
+room_id | booking_a |  checkin   |  checkout  | booking_b |  checkin   |  checkout  
+---------+-----------+------------+------------+-----------+------------+------------
+       1 |         1 | 2026-03-10 | 2026-03-14 |         2 | 2026-03-12 | 2026-03-15
+(1 row)

@@ -1,0 +1,7 @@
+-- A10: Invalid email format.
+SELECT id, firstname, email FROM guests WHERE email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$';
+
+id | firstname |         email          
+----+-----------+------------------------
+  5 | Fatima    | fatima.khanexample.com
+(1 row)

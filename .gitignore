@@ -1,0 +1,8 @@
+target/
+.env
+*.postman_environment.local.json
+.idea/
+*.iml
+.classpath
+.project
+.settings/

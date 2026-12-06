@@ -1,0 +1,8 @@
+Time: 2026-12-05T19:23:49.716Z  (3372 ms)
+> POST https://restful-booker.herokuapp.com/booking
+> Content-Type: application/json
+> Accept: application/json
+> body: {"firstname":"Qatest","lastname":"Candidate","totalprice":450,"depositpaid":true,"bookingdates":{"checkin":"2027-03-05","checkout":"2027-03-03"}}
+< 200 OK
+< content-type: application/json; charset=utf-8
+< body: {"bookingid":1595,"booking":{"firstname":"Qatest","lastname":"Candidate","totalprice":450,"depositpaid":true,"bookingdates":{"checkin":"2027-03-05","checkout":"2027-03-03"}}}

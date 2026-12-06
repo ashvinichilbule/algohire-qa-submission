@@ -1,0 +1,11 @@
+-- R2: Guests (by guest id) with more than one booking, any status. Guests 1 and 4 look like one person; see A9.
+SELECT g.id, g.firstname, g.lastname, COUNT(b.id) AS bookings
+FROM guests g JOIN bookings b ON b.guest_id = g.id
+GROUP BY g.id, g.firstname, g.lastname HAVING COUNT(b.id) > 1 ORDER BY g.id;
+
+id | firstname | lastname | bookings 
+----+-----------+----------+----------
+  1 | Rahul     | Verma    |        2
+  2 | Meera     | Nair     |        2
+  6 | Daniel    | Joseph   |        2
+(3 rows)

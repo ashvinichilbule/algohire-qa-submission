@@ -1,0 +1,7 @@
+-- A12: Two rooms share one room number.
+SELECT room_number, COUNT(*), array_agg(id) AS room_ids FROM rooms GROUP BY room_number HAVING COUNT(*) > 1;
+
+room_number | count | room_ids 
+-------------+-------+----------
+ 101         |     2 | {1,6}
+(1 row)

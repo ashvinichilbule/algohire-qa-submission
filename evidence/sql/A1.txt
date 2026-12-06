@@ -1,0 +1,8 @@
+-- A1: Checkout on or before checkin (reversed or zero-night stay).
+SELECT id, room_id, checkin, checkout, totalprice, status FROM bookings WHERE checkout <= checkin ORDER BY id;
+
+id | room_id |  checkin   |  checkout  | totalprice |  status   
+----+---------+------------+------------+------------+-----------
+  3 |       2 | 2026-03-05 | 2026-03-03 |       8000 | confirmed
+  4 |       3 | 2026-03-20 | 2026-03-20 |       3800 | confirmed
+(2 rows)

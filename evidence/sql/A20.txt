@@ -1,0 +1,15 @@
+-- A20: Occupants versus beds cannot be verified and the accessible flag is never captured on bookings: schema gap, listed for completeness.
+SELECT column_name FROM information_schema.columns WHERE table_name='bookings' ORDER BY ordinal_position;
+
+column_name 
+-------------
+ id
+ room_id
+ guest_id
+ checkin
+ checkout
+ totalprice
+ depositpaid
+ status
+ created_at
+(9 rows)

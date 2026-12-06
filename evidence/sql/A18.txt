@@ -1,0 +1,7 @@
+-- A18: Messages from a guest that does not exist (cannot be answered).
+SELECT m.id, m.guest_id, m.subject, m.is_read FROM messages m LEFT JOIN guests g ON g.id=m.guest_id WHERE g.id IS NULL;
+
+id | guest_id |    subject     | is_read 
+----+----------+----------------+---------
+  3 |       99 | Refund request | f
+(1 row)

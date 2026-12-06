@@ -1,0 +1,8 @@
+-- A17: Cancelled booking still holding captured money with no refund.
+SELECT b.id, b.status, p.amount FROM bookings b JOIN payments p ON p.booking_id=b.id AND p.status='captured' AND p.kind='charge'
+WHERE LOWER(b.status)='cancelled' AND NOT EXISTS (SELECT 1 FROM payments x WHERE x.booking_id=b.id AND x.kind='refund');
+
+id |  status   | amount 
+----+-----------+--------
+  9 | cancelled |   7600
+(1 row)

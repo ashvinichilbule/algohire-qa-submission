@@ -1,0 +1,17 @@
+HTTP/1.1 201 Created
+Date: Sat, 05 Dec 2026 19:28:18 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-railway-request-id: ZgUV8q9FRW-uj0gn63j4Ww
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.e9jw
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=n6AfKaeBxToA4cpTLS23JE6Rjh7uzzs7dv5MHFmrvY1kLWMb8qFMHbrORlqhVVCQwODYY0xqi%2BYu2%2FcPkT3plinU9Bx1DWziVNQ02Wmi1xiylKLqn%2B72OG58RGA67U%2FN%2FdOddVIPYGYr3BBRa5wI%2F49IFIpMfVrHvA%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a65573fffcd1e181-MRS
+alt-svc: h3=":443"; ma=86400
+
+{"bookingdates":{"checkin":"2027-09-10","checkout":"2027-09-11"},"bookingid":8,"depositpaid":false,"firstname":"Qatest","lastname":"Candidate","roomid":1}

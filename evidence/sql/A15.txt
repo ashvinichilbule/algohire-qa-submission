@@ -1,0 +1,9 @@
+-- A15: Net captured amount greater than the booking total.
+SELECT b.id, b.totalprice, SUM(p.amount) AS captured FROM bookings b JOIN payments p ON p.booking_id=b.id
+WHERE p.status='captured' AND p.kind='charge' GROUP BY b.id, b.totalprice HAVING SUM(p.amount) > b.totalprice ORDER BY b.id;
+
+id | totalprice | captured 
+----+------------+----------
+  2 |       7500 |    15000
+  8 |      21000 |    25000
+(2 rows)

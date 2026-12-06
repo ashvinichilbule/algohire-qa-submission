@@ -1,0 +1,7 @@
+-- A9: Same person registered twice (email differs only by letter case).
+SELECT LOWER(email) AS email, COUNT(*), array_agg(id ORDER BY id) AS guest_ids FROM guests GROUP BY LOWER(email) HAVING COUNT(*) > 1;
+
+email          | count | guest_ids 
+-------------------------+-------+-----------
+ rahul.verma@example.com |     2 | {1,4}
+(1 row)

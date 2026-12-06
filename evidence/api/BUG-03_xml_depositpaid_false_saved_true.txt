@@ -1,0 +1,21 @@
+Time: 2026-12-05T19:23:53.267Z  (220 ms)
+> POST https://restful-booker.herokuapp.com/booking
+> Content-Type: text/xml
+> Accept: application/xml
+> body: <booking><firstname>Qatest</firstname><lastname>Candidate</lastname><totalprice>100</totalprice><depositpaid>false</depositpaid><bookingdates><checkin>2027-01-01</checkin><checkout>2027-01-02</checkout></bookingdates></booking>
+< 200 OK
+< content-type: text/html; charset=utf-8
+< body: <?xml version='1.0'?>
+<created-booking>
+    <bookingid>1627</bookingid>
+    <booking>
+        <firstname>Qatest</firstname>
+        <lastname>Candidate</lastname>
+        <totalprice>100</totalprice>
+        <depositpaid>true</depositpaid>
+        <bookingdates>
+            <checkin>2027-01-01</checkin>
+            <checkout>2027-01-02</checkout>
+        </bookingdates>
+    </booking>
+</created-booking>

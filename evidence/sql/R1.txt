@@ -1,0 +1,15 @@
+-- R1: Every room with confirmed booking count and booked value; LEFT JOIN keeps rooms with none as 0. LOWER() so the mis-cased "Confirmed" is counted.
+SELECT r.id, r.room_number, r.room_type, COUNT(b.id) AS confirmed_bookings, COALESCE(SUM(b.totalprice),0) AS booked_value
+FROM rooms r LEFT JOIN bookings b ON b.room_id = r.id AND LOWER(b.status) = 'confirmed'
+GROUP BY r.id, r.room_number, r.room_type ORDER BY r.id;
+
+id | room_number | room_type | confirmed_bookings | booked_value 
+----+-------------+-----------+--------------------+--------------
+  1 | 101         | Single    |                  2 |        17500
+  2 | 102         | Double    |                  3 |        28000
+  3 | 103         | Twin      |                  1 |         3800
+  4 | 201         | Family    |                  2 |        40500
+  5 | 202         | Suite     |                  0 |            0
+  6 | 101         | Double    |                  1 |         4000
+  7 | 203         | Single    |                  0 |            0
+(7 rows)

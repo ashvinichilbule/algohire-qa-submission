@@ -1,0 +1,7 @@
+-- A3: Bookings that point to a room that does not exist.
+SELECT b.id, b.room_id FROM bookings b LEFT JOIN rooms r ON r.id=b.room_id WHERE r.id IS NULL;
+
+id | room_id 
+----+---------
+  6 |       9
+(1 row)
